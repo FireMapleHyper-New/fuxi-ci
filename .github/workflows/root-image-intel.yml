@@ -54,11 +54,13 @@ jobs:
           path: UniXNU
           submodules: recursive
       - uses: actions/checkout@v4
+        if: ${{ !inputs.root_image_only }}
         with:
           repository: Mrioosts/uefi-fuxi
           path: uefi-fuxi
           submodules: recursive
       - name: fuxi 8+256 dram window
+        if: ${{ !inputs.root_image_only }}
         working-directory: uefi-fuxi
         run: |
           f=Platforms/Xiaomi/fuxiPkg/Library/MemoryMapLib/MemoryMapLib.c
@@ -88,6 +90,7 @@ jobs:
           PY
           grep -n 'DRAM bank 1' "$f"
       - name: fuxi 8+256 outside memory board check (board.toml)
+        if: ${{ !inputs.root_image_only }}
         working-directory: UniXNU-fuxi
         run: |
           python3 - <<'PY'
